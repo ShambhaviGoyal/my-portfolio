@@ -11,6 +11,11 @@ import settleUp from "../images/settle-up.jpg";
 
 const projects = [
   {
+    title: "Flow: Degree Planning Portal",
+    desc: "A full-stack web platform that helps college students plan their degree and stay on track to graduate. Students see which courses they've finished, are taking, and still need, plan future semesters without missing prerequisites, and can ask Flow AI, a built-in chat assistant that answers questions using their own academic record. Advisors can set up degree programs, manage courses and grades, and schedule advising meetings. It also includes student interest groups, notifications, and a to-do planner, and supports multiple schools.",
+    tags: ["React", "PHP", "MySQL", "REST API", "LLM (Groq)", "Full Stack"],
+  },
+  {
     title: "Warehouse Robot RL Lab",
     desc: "An interactive reinforcement-learning lab that runs entirely in the browser. Q-learning, SARSA, Expected SARSA, and Double Q-learning agents learn to pick up and deliver items in a warehouse grid world while you watch. Includes a map editor, an exact optimal-path planner as a benchmark, and a multi-seed comparison with mean ± std learning curves.",
     tags: ["TypeScript", "Reinforcement Learning", "Q-learning", "SARSA"],
