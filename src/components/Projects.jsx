@@ -14,6 +14,7 @@ const projects = [
     title: "Flow: Degree Planning Portal",
     desc: "A full-stack web platform that helps college students plan their degree and stay on track to graduate. Students see which courses they've finished, are taking, and still need, plan future semesters without missing prerequisites, and can ask Flow AI, a built-in chat assistant that answers questions using their own academic record. Advisors can set up degree programs, manage courses and grades, and schedule advising meetings. It also includes student interest groups, notifications, and a to-do planner, and supports multiple schools.",
     tags: ["React", "PHP", "MySQL", "REST API", "LLM (Groq)", "Full Stack"],
+    githubLink: "https://github.com/ShambhaviGoyal/flow-degree-planner",
   },
   {
     title: "Warehouse Robot RL Lab",
