@@ -25,6 +25,12 @@ const projects = [
     projectLink: "https://shambhavigoyal.github.io/warehouse-robot-rl/",
   },
   {
+    title: "Wildfire Suppression with Deep RL",
+    desc: "A deep reinforcement learning agent that flies a firefighting helicopter over a spreading wildfire, learning where to fly and when to drop water. It runs in FirecastRL, an open-source simulator where fire spreads based on real terrain, vegetation, and wind. With the simulator's built-in reward the agent almost never got positive feedback and learned to do nothing, so I designed a new reward that guides the helicopter toward the fire, rewards drops that put fire out, and penalizes wasted drops and fire growth. I also shrank the large fire map into a compact input the network could learn from. Trained with PPO and scored on the original reward, my agent reduced the burned area by about 80% (263 cells, versus 1,234 with the built-in reward and 1,330 with random actions).",
+    tags: ["Python", "PPO", "Stable-Baselines3", "Gymnasium", "Reward Shaping"],
+    githubLink: "https://github.com/ShambhaviGoyal/wildfire-rl-reward-shaping",
+  },
+  {
     imgSrc: drowsinessDetector,
     title: "Driver Assistance System",
     desc: "It monitors real-time driver behavior to prevent accidents. Using a custom-trained Convolutional Neural Network (CNN) alongside MediaPipe's 3D facial geometry mapping, it processes live webcam feeds to detect drowsiness, distraction, and yawning. It features dynamic 'Driver Focus Score' analytics and an integrated audio alarm system.",
