@@ -22,10 +22,10 @@ const App = () => {
         <Topbar />
         <main className="flex-1">
           <Hero />
-          <Skill />
-          <Education />
           <Projects />
           <Experience />
+          <Skill />
+          <Education />
           <Certifications />
           <Contact />
         </main>
