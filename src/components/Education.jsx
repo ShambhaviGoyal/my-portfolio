@@ -75,14 +75,14 @@ const Education = () => {
           <h2 className="heading reveal-up">Education</h2>
         </header>
 
-        <div className="reveal-up overflow-hidden rounded-2xl border border-theme-border bg-theme-surface dark:border-themeDark-border dark:bg-themeDark-surface">
+        <div className="surface reveal-up overflow-hidden">
           <div className="p-6 sm:p-8 lg:p-10">
             <div className="flex items-start gap-5">
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-theme-border bg-white p-2 dark:border-themeDark-border">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white p-2">
                 <img src={program.logo} alt="" className="h-full w-full object-contain" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-theme-text dark:text-themeDark-text sm:text-xl">
+                <h3 className="font-display text-lg font-medium leading-snug tracking-tight text-theme-text dark:text-themeDark-text sm:text-xl">
                   {program.degree}
                 </h3>
                 <p className="mt-1.5 text-[15px] text-theme-accent dark:text-themeDark-accent">
@@ -93,7 +93,7 @@ const Education = () => {
                 </p>
                 <p className="mt-1 text-[15px] text-theme-muted dark:text-themeDark-muted">
                   GPA{" "}
-                  <span className="font-semibold text-theme-text dark:text-themeDark-text">
+                  <span className="font-medium text-theme-text dark:text-themeDark-text">
                     {program.gpa}
                   </span>{" "}
                   / {program.gpaScale}
@@ -102,13 +102,13 @@ const Education = () => {
             </div>
           </div>
 
-          <div className="grid gap-8 border-t border-theme-border p-6 dark:border-themeDark-border sm:grid-cols-2 sm:p-8 lg:p-10">
+          <div className="grid gap-8 px-6 pb-6 sm:grid-cols-2 sm:px-8 sm:pb-8 lg:px-10 lg:pb-10">
             <List title="Awards" items={awards} />
             <List title="Leadership" items={leadership} />
           </div>
 
-          <div className="border-t border-theme-border bg-theme-bg/60 p-6 dark:border-themeDark-border dark:bg-themeDark-bg/40 sm:p-8 lg:p-10">
-            <h4 className="font-display text-base font-semibold tracking-tight text-theme-text dark:text-themeDark-text">
+          <div className="m-2.5 mt-0 rounded-[1.25rem] bg-theme-surface p-6 dark:bg-themeDark-surface sm:p-8">
+            <h4 className="font-display text-base font-medium tracking-tight text-theme-text dark:text-themeDark-text">
               Relevant coursework
             </h4>
             <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
