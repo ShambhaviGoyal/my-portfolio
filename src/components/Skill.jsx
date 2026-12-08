@@ -1,4 +1,3 @@
-import { useSpotlight } from "../hooks/useSpotlight";
 import c from "../images/C.svg";
 import cpp from "../images/cpp.svg";
 import java from "../images/java.svg";
@@ -90,8 +89,6 @@ const skillGroups = [
 const tileSpan = ["lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"];
 
 const Skill = () => {
-  const onPointerMove = useSpotlight();
-
   return (
     <section id="skills" className="section">
       <div className="container-wide">
@@ -103,12 +100,11 @@ const Skill = () => {
           {skillGroups.map(({ category, items }, index) => (
             <div
               key={category}
-              onPointerMove={onPointerMove}
-              className={`spotlight reveal-up rounded-2xl border border-theme-border p-5 dark:border-themeDark-border sm:p-6 ${tileSpan[index]} bg-theme-surface dark:bg-themeDark-surface ${
+              className={`surface reveal-up p-5 sm:p-6 ${tileSpan[index]} ${
                 index === 0 ? "sm:col-span-2 lg:col-span-3" : ""
               }`}
             >
-              <h3 className="font-display text-base font-semibold tracking-tight text-theme-text dark:text-themeDark-text">
+              <h3 className="font-display text-base font-medium tracking-tight text-theme-text dark:text-themeDark-text">
                 {category}
               </h3>
 
@@ -116,9 +112,9 @@ const Skill = () => {
                 {items.map(({ imgSrc, label }) => (
                   <li
                     key={label}
-                    className="inline-flex items-center gap-2 rounded-full border border-theme-border bg-theme-bg py-1.5 pl-2 pr-3 text-sm text-theme-text dark:border-themeDark-border dark:bg-themeDark-bg dark:text-themeDark-text"
+                    className="inline-flex items-center gap-2 rounded-lg border border-theme-border bg-theme-surface py-1.5 pl-2 pr-3 text-sm text-theme-text dark:border-themeDark-border dark:bg-themeDark-surface dark:text-themeDark-text"
                   >
-                    <span className="grid h-5 w-5 place-items-center rounded-full bg-white">
+                    <span className="grid h-5 w-5 place-items-center rounded-md bg-white">
                       <img src={imgSrc} alt="" className="h-3.5 w-3.5 object-contain" />
                     </span>
                     {label}

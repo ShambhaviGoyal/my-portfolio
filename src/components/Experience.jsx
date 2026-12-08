@@ -71,10 +71,10 @@ const experience = [
 function Role({ role, open, onToggle, id }) {
   return (
     <li
-      className={`reveal-up rounded-2xl border transition-colors duration-300 ${
+      className={`reveal-up rounded-[1.5rem] transition-colors duration-300 ease-emphasized ${
         open
-          ? "border-theme-border bg-theme-surface shadow-soft dark:border-themeDark-border dark:bg-themeDark-surface"
-          : "border-transparent hover:bg-theme-surface/70 dark:hover:bg-themeDark-surface/60"
+          ? "bg-theme-container dark:bg-themeDark-container"
+          : "hover:bg-theme-container/60 dark:hover:bg-themeDark-container/60"
       }`}
     >
       <h3>
@@ -86,7 +86,7 @@ function Role({ role, open, onToggle, id }) {
           className="flex w-full items-start gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
         >
           <span className="min-w-0 flex-1">
-            <span className="block font-display text-base font-semibold leading-snug tracking-tight text-theme-text dark:text-themeDark-text sm:text-[17px]">
+            <span className="block font-display text-base font-medium leading-snug tracking-tight text-theme-text dark:text-themeDark-text sm:text-[17px]">
               {role.title}
             </span>
             <span className="mt-1 block text-[15px] text-theme-accent dark:text-themeDark-accent">
@@ -97,12 +97,12 @@ function Role({ role, open, onToggle, id }) {
             {role.duration}
           </span>
           <span
-            className={`material-symbols-rounded shrink-0 pt-0.5 text-[22px] text-theme-muted transition-transform duration-300 dark:text-themeDark-muted ${
-              open ? "rotate-45" : ""
+            className={`material-symbols-rounded shrink-0 text-[22px] text-theme-muted transition-transform duration-300 ease-emphasized dark:text-themeDark-muted ${
+              open ? "rotate-180" : ""
             }`}
             aria-hidden
           >
-            add
+            expand_more
           </span>
         </button>
       </h3>
@@ -157,7 +157,7 @@ const Experience = () => {
           </p>
         </header>
 
-        <ul className="space-y-2">
+        <ul className="space-y-1">
           {experience.map((role, index) => (
             <Role
               key={`${role.company}-${role.title}`}
