@@ -2,7 +2,6 @@ import ReactLenis from "lenis/react";
 
 import LenisGsap from "./components/LenisGsap";
 import ScrollProgress from "./components/ScrollProgress";
-import Backdrop from "./components/Backdrop";
 import Topbar from "./components/Topbar";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
@@ -17,7 +16,6 @@ const App = () => {
     <ReactLenis root>
       <LenisGsap />
       <ScrollProgress />
-      <Backdrop />
       <div className="relative z-10 flex min-h-screen flex-col overflow-x-clip">
         <Topbar />
         <main className="flex-1">

@@ -7,12 +7,12 @@ const SIZE_CLASS = {
 };
 
 /**
- * Clean monogram mark — solid ink badge, no gradients.
+ * Monogram badge in the primary color.
  */
 const BrandMark = ({ size = "lg", className = "" }) => (
   <span
     aria-hidden
-    className={`inline-flex shrink-0 select-none items-center justify-center rounded-xl bg-theme-text font-display font-semibold tracking-tight text-theme-bg dark:bg-themeDark-text dark:text-themeDark-bg ${SIZE_CLASS[size] ?? SIZE_CLASS.lg} ${className}`}
+    className={`inline-flex shrink-0 select-none items-center justify-center rounded-full bg-theme-accent font-display font-medium tracking-tight text-theme-onAccent dark:bg-themeDark-accent dark:text-themeDark-onAccent ${SIZE_CLASS[size] ?? SIZE_CLASS.lg} ${className}`}
   >
     SG
   </span>

@@ -31,26 +31,26 @@ const Topbar = () => {
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "border-b border-theme-border/80 bg-theme-bg/80 backdrop-blur-md dark:border-themeDark-border/80 dark:bg-themeDark-bg/80"
-            : "border-b border-transparent bg-transparent"
-        }`}
-      >
-        <div className="container-wide flex h-16 items-center justify-between">
+      <header className="fixed inset-x-0 top-0 z-50 pt-3">
+        <div className="container-wide flex h-14 items-center justify-between gap-3">
           <a
             href="#home"
-            className="flex items-center gap-2.5 transition-opacity hover:opacity-80"
+            className={`flex items-center gap-2.5 rounded-full py-1 pl-1 pr-4 border border-theme-border/70 bg-theme-surface/85 backdrop-blur-md transition-shadow duration-300 dark:border-themeDark-border/70 dark:bg-themeDark-surface/85 ${
+              isScrolled ? "shadow-soft" : ""
+            }`}
             onClick={(e) => onNavClick(e, { id: "home", href: "#home" })}
           >
             <BrandMark size="sm" />
-            <span className="font-display text-[15px] font-semibold tracking-tight text-theme-text dark:text-themeDark-text">
+            <span className="font-display text-[15px] font-medium tracking-tight text-theme-text dark:text-themeDark-text">
               Shambhavi Goyal
             </span>
           </a>
 
-          <nav className="hidden items-center gap-0.5 lg:flex">
+          <nav
+            className={`hidden items-center gap-0.5 rounded-full p-1 lg:flex border border-theme-border/70 bg-theme-surface/85 backdrop-blur-md transition-shadow duration-300 dark:border-themeDark-border/70 dark:bg-themeDark-surface/85 ${
+              isScrolled ? "shadow-soft" : ""
+            }`}
+          >
             {NAV_SECTIONS.map((item) => (
               <a
                 key={item.id}
@@ -66,7 +66,7 @@ const Topbar = () => {
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <button
-              className="menu-btn lg:hidden"
+              className="icon-btn outlined bg-theme-surface/85 text-theme-text backdrop-blur-md dark:bg-themeDark-surface/85 dark:text-themeDark-text lg:hidden"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
@@ -87,10 +87,10 @@ const Topbar = () => {
                 key={item.id}
                 href={item.href}
                 onClick={(e) => onNavClick(e, item)}
-                className={`flex items-center justify-between rounded-2xl px-4 py-4 font-display text-2xl font-semibold tracking-tight transition-colors ${
+                className={`flex items-center justify-between rounded-full px-5 py-3.5 font-display text-xl font-medium tracking-tight transition-colors ${
                   activeId === item.id
-                    ? "text-theme-accent dark:text-themeDark-accent"
-                    : "text-theme-text hover:text-theme-accent dark:text-themeDark-text dark:hover:text-themeDark-accent"
+                    ? "bg-theme-accentSoft text-theme-onAccentSoft dark:bg-themeDark-accentSoft dark:text-themeDark-onAccentSoft"
+                    : "text-theme-text hover:bg-theme-container dark:text-themeDark-text dark:hover:bg-themeDark-container"
                 }`}
               >
                 {item.label}

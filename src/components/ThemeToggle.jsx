@@ -9,7 +9,7 @@ const ThemeToggle = ({ className = "" }) => {
       type="button"
       onClick={toggleTheme}
       className={
-        "inline-flex h-10 w-10 items-center justify-center rounded-full border border-theme-border bg-theme-surface text-theme-text transition-colors hover:border-theme-text/30 dark:border-themeDark-border dark:bg-themeDark-surface dark:text-themeDark-text dark:hover:border-themeDark-text/30 " +
+        "icon-btn outlined bg-theme-surface/85 text-theme-text backdrop-blur-md dark:bg-themeDark-surface/85 dark:text-themeDark-text " +
         className
       }
       aria-pressed={isDark}
