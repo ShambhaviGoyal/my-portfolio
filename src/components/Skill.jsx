@@ -96,7 +96,7 @@ const Skill = () => {
     <section id="skills" className="section">
       <div className="container-wide">
         <header className="section-header">
-          <h2 className="heading reveal-up">Tools &amp; technologies.</h2>
+          <h2 className="heading reveal-up">Tools &amp; technologies</h2>
         </header>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
@@ -104,10 +104,8 @@ const Skill = () => {
             <div
               key={category}
               onPointerMove={onPointerMove}
-              className={`spotlight reveal-up rounded-2xl border border-theme-border p-5 dark:border-themeDark-border sm:p-6 ${tileSpan[index]} ${
-                index === 0
-                  ? "bg-gradient-to-br from-theme-accent/[0.07] to-theme-surface dark:from-themeDark-accent/[0.1] dark:to-themeDark-surface sm:col-span-2 lg:col-span-3"
-                  : "bg-theme-surface dark:bg-themeDark-surface"
+              className={`spotlight reveal-up rounded-2xl border border-theme-border p-5 dark:border-themeDark-border sm:p-6 ${tileSpan[index]} bg-theme-surface dark:bg-themeDark-surface ${
+                index === 0 ? "sm:col-span-2 lg:col-span-3" : ""
               }`}
             >
               <h3 className="font-display text-base font-semibold tracking-tight text-theme-text dark:text-themeDark-text">

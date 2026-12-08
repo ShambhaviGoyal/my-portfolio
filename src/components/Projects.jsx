@@ -143,8 +143,8 @@ const Projects = () => {
     <section id="projects" className="section pt-8 lg:pt-12">
       <div className="container-wide">
         <header className="section-header">
-          <h2 className="heading reveal-up">Things I&apos;ve built.</h2>
-          <p className="reveal-up mt-4 max-w-[38rem] text-lg leading-relaxed text-theme-muted dark:text-themeDark-muted">
+          <h2 className="heading reveal-up">Things I&apos;ve built</h2>
+          <p className="reveal-up mt-3 max-w-[38rem] text-base leading-relaxed text-theme-muted dark:text-themeDark-muted">
             Full-stack products, machine learning, reinforcement learning, and
             systems work. Open any project for the source code or a live demo.
           </p>

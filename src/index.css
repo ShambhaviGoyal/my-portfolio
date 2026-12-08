@@ -28,11 +28,11 @@ body {
 }
 
 .section {
-  @apply relative py-16 lg:py-24;
+  @apply relative py-14 lg:py-20;
 }
 
 .section-header {
-  @apply mb-10 lg:mb-14;
+  @apply mb-8 lg:mb-10;
 }
 
 /* ---------- Typography ---------- */
@@ -41,7 +41,7 @@ body {
 }
 
 .heading {
-  @apply font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-theme-text dark:text-themeDark-text sm:text-[2.5rem] lg:text-[3.25rem];
+  @apply font-display text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.03em] text-theme-text dark:text-themeDark-text sm:text-[2rem] lg:text-[2.375rem];
 }
 
 .muted {

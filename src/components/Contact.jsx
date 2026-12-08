@@ -83,15 +83,15 @@ const Contact = () => {
       <section id="contact" className="section pb-16 lg:pb-20">
         <div className="container-wide">
           {/* Ink panel in both themes: the page's one high-contrast closing moment. */}
-          <div className="reveal-up relative isolate overflow-hidden rounded-[2rem] bg-[#16171b] px-6 py-14 text-white shadow-[0_40px_80px_-40px_rgba(22,23,27,0.6)] ring-1 ring-white/10 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          <div className="reveal-up relative isolate overflow-hidden rounded-[2rem] bg-[#16171b] px-6 py-12 text-white shadow-[0_40px_80px_-40px_rgba(22,23,27,0.6)] ring-1 ring-white/10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
             <div className="aurora -right-[10%] -top-[30%] -z-10 h-[420px] w-[520px] bg-orange-500/30" aria-hidden />
             <div className="aurora -bottom-[40%] left-[10%] -z-10 h-[360px] w-[460px] bg-amber-400/15 [animation-delay:-11s]" aria-hidden />
 
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-orange-300">Contact</p>
-            <h2 className="mt-5 max-w-3xl font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+            <h2 className="mt-5 max-w-3xl font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-4xl lg:text-5xl">
               Let&apos;s build something together.
             </h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-300">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-300">
               Whether you have a question, want to chat about an opportunity, or
               just want to say hi, please feel free to reach out! I&apos;d love
               to hear from you.
@@ -99,7 +99,7 @@ const Contact = () => {
 
             <a
               href={`mailto:${email}`}
-              className="group mt-10 inline-flex max-w-full items-center gap-3 font-display text-xl font-medium tracking-tight sm:text-3xl"
+              className="group mt-10 inline-flex max-w-full items-center gap-3 font-display text-lg font-medium tracking-tight sm:text-2xl"
             >
               <span className="truncate underline decoration-white/25 decoration-2 underline-offset-[6px] transition-colors group-hover:decoration-orange-400">
                 {email}

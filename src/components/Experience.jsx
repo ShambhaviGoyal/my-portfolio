@@ -86,7 +86,7 @@ function Role({ role, open, onToggle, id }) {
           className="flex w-full items-start gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
         >
           <span className="min-w-0 flex-1">
-            <span className="block font-display text-[17px] font-semibold leading-snug tracking-tight text-theme-text dark:text-themeDark-text sm:text-lg">
+            <span className="block font-display text-base font-semibold leading-snug tracking-tight text-theme-text dark:text-themeDark-text sm:text-[17px]">
               {role.title}
             </span>
             <span className="mt-1 block text-[15px] text-theme-accent dark:text-themeDark-accent">
@@ -150,8 +150,8 @@ const Experience = () => {
     <section id="experience" className="section">
       <div className="container-wide grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-16">
         <header className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="heading reveal-up">Where I&apos;ve worked.</h2>
-          <p className="reveal-up mt-4 max-w-sm text-lg leading-relaxed text-theme-muted dark:text-themeDark-muted">
+          <h2 className="heading reveal-up">Where I&apos;ve worked</h2>
+          <p className="reveal-up mt-3 max-w-sm text-base leading-relaxed text-theme-muted dark:text-themeDark-muted">
             A software internship, teaching, tutoring, and campus roles. Open a
             role for the details.
           </p>
