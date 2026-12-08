@@ -1,3 +1,4 @@
+import { useSpotlight } from "../hooks/useSpotlight";
 import c from "../images/C.svg";
 import cpp from "../images/cpp.svg";
 import java from "../images/java.svg";
@@ -85,40 +86,47 @@ const skillGroups = [
   },
 ];
 
+// Bento layout: the two big groups span half the row, the three small ones a third.
+const tileSpan = ["lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"];
+
 const Skill = () => {
+  const onPointerMove = useSpotlight();
+
   return (
     <section id="skills" className="section">
       <div className="container-wide">
         <header className="section-header">
-          <p className="eyebrow reveal-up mb-2">Toolkit</p>
           <h2 className="heading reveal-up">Tools &amp; technologies.</h2>
         </header>
 
-        <div className="card reveal-up divide-y divide-theme-border dark:divide-themeDark-border">
-          {skillGroups.map(({ category, items }) => (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          {skillGroups.map(({ category, items }, index) => (
             <div
               key={category}
-              className="flex flex-col gap-2.5 px-5 py-3 sm:flex-row sm:items-start sm:gap-5 sm:px-6 sm:py-3.5"
+              onPointerMove={onPointerMove}
+              className={`spotlight reveal-up rounded-2xl border border-theme-border p-5 dark:border-themeDark-border sm:p-6 ${tileSpan[index]} ${
+                index === 0
+                  ? "bg-gradient-to-br from-theme-accent/[0.07] to-theme-surface dark:from-themeDark-accent/[0.1] dark:to-themeDark-surface sm:col-span-2 lg:col-span-3"
+                  : "bg-theme-surface dark:bg-themeDark-surface"
+              }`}
             >
-              <h3 className="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-theme-muted dark:text-themeDark-muted sm:w-44 lg:w-52">
+              <h3 className="font-display text-base font-semibold tracking-tight text-theme-text dark:text-themeDark-text">
                 {category}
               </h3>
 
-              <div className="flex min-w-0 flex-1 flex-wrap gap-2">
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {items.map(({ imgSrc, label }) => (
-                  <div
+                  <li
                     key={label}
-                    className="group inline-flex items-center gap-1.5 rounded-md border border-theme-border bg-theme-bg px-2 py-1 text-[13px] font-medium text-theme-text transition-colors hover:border-theme-text/20 dark:border-themeDark-border dark:bg-themeDark-bg dark:text-themeDark-text dark:hover:border-themeDark-text/30"
+                    className="inline-flex items-center gap-2 rounded-full border border-theme-border bg-theme-bg py-1.5 pl-2 pr-3 text-sm text-theme-text dark:border-themeDark-border dark:bg-themeDark-bg dark:text-themeDark-text"
                   >
-                    <img
-                      src={imgSrc}
-                      alt=""
-                      className="h-3.5 w-3.5 shrink-0 object-contain"
-                    />
-                    <span>{label}</span>
-                  </div>
+                    <span className="grid h-5 w-5 place-items-center rounded-full bg-white">
+                      <img src={imgSrc} alt="" className="h-3.5 w-3.5 object-contain" />
+                    </span>
+                    {label}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
