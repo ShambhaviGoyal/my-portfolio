@@ -7,38 +7,38 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ['"Space Grotesk"', "Inter", "system-ui", "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+        sans: ["Geist", "system-ui", "sans-serif"],
+        display: ["Geist", "system-ui", "sans-serif"],
+        mono: ['"Geist Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       letterSpacing: {
         tighter: "-0.04em",
         tight: "-0.02em",
       },
       colors: {
-        // Warm stone monochrome + a single burnt-orange accent.
+        // Cool neutral greys + a single burnt-orange accent.
         theme: {
-          bg: "#faf9f7", // warm paper
+          bg: "#f6f7f8",
           surface: "#ffffff",
-          text: "#1c1917", // stone-900
-          muted: "#57534e", // stone-600
-          border: "#e7e5e4", // stone-200
+          text: "#16171b",
+          muted: "#5a5d66",
+          border: "#e3e5e8",
           accent: "#c2410c", // burnt orange (orange-700)
           accentHover: "#9a3412", // orange-800
         },
         themeDark: {
-          bg: "#0c0a09", // stone-950
-          surface: "#1c1917", // stone-900
-          text: "#fafaf9", // stone-50
-          muted: "#a8a29e", // stone-400
-          border: "#292524", // stone-800
+          bg: "#0d0e11",
+          surface: "#16171b",
+          text: "#f2f3f5",
+          muted: "#a3a6ae",
+          border: "#272a30",
           accent: "#fb923c", // orange-400
           accentHover: "#fdba74", // orange-300
         },
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 16px -8px rgba(28, 25, 23, 0.12)",
-        lift: "0 12px 40px -16px rgba(28, 25, 23, 0.25)",
+        soft: "0 1px 2px rgba(22, 23, 27, 0.04), 0 4px 16px -8px rgba(22, 23, 27, 0.12)",
+        lift: "0 16px 40px -18px rgba(22, 23, 27, 0.28)",
       },
       keyframes: {
         "fade-in": {
