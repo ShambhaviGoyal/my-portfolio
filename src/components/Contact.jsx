@@ -13,7 +13,7 @@ const socialLinks = [
         <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" />
       </svg>
     ),
-    label: "Email"
+    label: "Email",
   },
   {
     href: "https://github.com/ShambhaviGoyal",
@@ -32,7 +32,7 @@ const socialLinks = [
         />
       </svg>
     ),
-    label: "Github"
+    label: "GitHub",
   },
   {
     href: "https://www.linkedin.com/in/shambhavigoyal/",
@@ -51,7 +51,7 @@ const socialLinks = [
         />
       </svg>
     ),
-    label: "LinkedIn"
+    label: "LinkedIn",
   },
   {
     href: "https://www.instagram.com/shambhavigoyal/",
@@ -70,44 +70,70 @@ const socialLinks = [
         />
       </svg>
     ),
-    label: "Instagram"
+    label: "Instagram",
   },
 ];
 
+const email = "shambhavigoyal88@gmail.com";
+const profiles = socialLinks.filter(({ label }) => label !== "Email");
+
 const Contact = () => {
   return (
-    <section id="contact" className="section section--tight-top">
-      <div className="container-wide">
-        <div className="card reveal-up overflow-hidden p-4 text-center sm:p-5">
-          <p className="eyebrow mb-2 justify-center">Contact</p>
+    <>
+      <section id="contact" className="section pb-16 lg:pb-20">
+        <div className="container-wide">
+          {/* Ink panel in both themes: the page's one high-contrast closing moment. */}
+          <div className="reveal-up relative isolate overflow-hidden rounded-[2rem] bg-[#16171b] px-6 py-14 text-white shadow-[0_40px_80px_-40px_rgba(22,23,27,0.6)] ring-1 ring-white/10 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+            <div className="aurora -right-[10%] -top-[30%] -z-10 h-[420px] w-[520px] bg-orange-500/30" aria-hidden />
+            <div className="aurora -bottom-[40%] left-[10%] -z-10 h-[360px] w-[460px] bg-amber-400/15 [animation-delay:-11s]" aria-hidden />
 
-          <h2 className="mx-auto max-w-2xl font-display text-2xl font-semibold tracking-tight text-theme-text dark:text-themeDark-text sm:text-4xl">
-            Let&apos;s build something together.
-          </h2>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-orange-300">Contact</p>
+            <h2 className="mt-5 max-w-3xl font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+              Let&apos;s build something together.
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-300">
+              Whether you have a question, want to chat about an opportunity, or
+              just want to say hi, please feel free to reach out! I&apos;d love
+              to hear from you.
+            </p>
 
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-theme-muted dark:text-themeDark-muted sm:text-base">
-            Whether you have a question, want to chat about an opportunity, or
-            just want to say hi, please feel free to reach out! I&apos;d love
-            to hear from you.
-          </p>
+            <a
+              href={`mailto:${email}`}
+              className="group mt-10 inline-flex max-w-full items-center gap-3 font-display text-xl font-medium tracking-tight sm:text-3xl"
+            >
+              <span className="truncate underline decoration-white/25 decoration-2 underline-offset-[6px] transition-colors group-hover:decoration-orange-400">
+                {email}
+              </span>
+              <span className="material-symbols-rounded shrink-0 text-[1.1em] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none">
+                arrow_outward
+              </span>
+            </a>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            {socialLinks.map(({ href, icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-theme-border px-4 py-2 text-sm font-medium text-theme-muted transition-colors hover:border-theme-text/30 hover:text-theme-text dark:border-themeDark-border dark:text-themeDark-muted dark:hover:border-themeDark-text/30 dark:hover:text-themeDark-text"
-              >
-                <span className="[&>svg]:h-[18px] [&>svg]:w-[18px]">{icon}</span>
-                {label}
-              </a>
-            ))}
+            <div className="mt-8 flex flex-wrap gap-2">
+              {profiles.map(({ href, icon, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-zinc-200 backdrop-blur transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white"
+                >
+                  <span className="[&>svg]:h-[18px] [&>svg]:w-[18px]">{icon}</span>
+                  {label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <footer className="border-t border-theme-border py-8 dark:border-themeDark-border">
+        <div className="container-wide flex flex-col gap-2 text-sm text-theme-muted dark:text-themeDark-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {new Date().getFullYear()} Shambhavi Goyal</p>
+          <p>Built with React, Tailwind CSS, and GSAP.</p>
+        </div>
+      </footer>
+    </>
   );
 };
 
