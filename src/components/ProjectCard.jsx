@@ -79,7 +79,7 @@ const ProjectCard = ({
 
       <div className="flex flex-1 flex-col">
         <div className="mt-5 flex items-start justify-between gap-4">
-          <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-theme-text dark:text-themeDark-text">
+          <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-theme-text dark:text-themeDark-text">
             {title}
           </h3>
           <div className="flex shrink-0 items-center gap-1.5">

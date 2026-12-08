@@ -64,31 +64,22 @@ const Hero = () => {
     <section
       id="home"
       ref={rootRef}
-      className="relative pb-16 pt-28 sm:pt-32 lg:pb-20 lg:pt-36"
+      className="relative flex min-h-[100dvh] items-center pb-16 pt-28 sm:pt-32 lg:pb-20"
     >
-      <div className="container-wide grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
+      <div className="container-wide grid w-full grid-cols-1 items-center gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
         <div>
           <p className="hero-line eyebrow mb-6">Software Engineer</p>
 
-          <h1 className="font-display text-[clamp(3.25rem,9vw,6.75rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-theme-text dark:text-themeDark-text">
+          <h1 className="font-display text-[clamp(2.75rem,7vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-theme-text dark:text-themeDark-text">
             <span className="block overflow-hidden pb-[0.08em]">
               <span className="hero-name block">Shambhavi</span>
             </span>
             <span className="block overflow-hidden pb-[0.08em]">
               <span className="hero-name block">
                 Goyal
-                <span className="text-theme-accent dark:text-themeDark-accent">
-                  .
-                </span>
               </span>
             </span>
           </h1>
-
-          <p className="hero-line mt-7 max-w-[34rem] text-lg leading-relaxed text-theme-muted dark:text-themeDark-muted sm:text-xl">
-            Full-stack engineer building scalable backends and polished,
-            real-time web apps. Computer Science at the University at Buffalo,
-            graduating December 2026.
-          </p>
 
           <div className="hero-line mt-9 flex flex-wrap items-center gap-3">
             <a

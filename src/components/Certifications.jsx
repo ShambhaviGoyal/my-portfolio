@@ -42,7 +42,7 @@ function CertificateRow({ cert }) {
           />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-[17px] font-semibold leading-snug tracking-tight text-theme-text dark:text-themeDark-text sm:text-lg">
+          <span className="block font-display text-base font-semibold leading-snug tracking-tight text-theme-text dark:text-themeDark-text sm:text-[17px]">
             {cert.title}
           </span>
           <span className="mt-1 block text-[15px] text-theme-muted dark:text-themeDark-muted">
@@ -72,7 +72,7 @@ const Certifications = () => {
     <section id="certifications" className="section">
       <div className="container-wide">
         <header className="section-header">
-          <h2 className="heading reveal-up">Beyond coursework.</h2>
+          <h2 className="heading reveal-up">Beyond coursework</h2>
         </header>
 
         <ul className="-mx-3 space-y-1 sm:-mx-4">
