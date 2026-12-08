@@ -14,7 +14,8 @@ import pintosImg from "../images/projects/pintos.webp";
 const projects = [
   {
     imgSrc: flowImg,
-    imgAlt: "Flow's flowsheet showing a student's degree progress and courses laid out by semester",
+    imgAlt:
+      "Flow's flowsheet showing a student's degree progress and courses laid out by semester",
     title: "Flow: Degree Planning Portal",
     desc: "A full-stack web platform that helps college students plan their degree and stay on track to graduate. Students see which courses they've finished, are taking, and still need, plan future semesters without missing prerequisites, and can ask Flow AI, a built-in chat assistant that answers questions using their own academic record. Advisors can set up degree programs, manage courses and grades, and schedule advising meetings. It also includes student interest groups, notifications, and a to-do planner, and supports multiple schools.",
     tags: ["React", "PHP", "MySQL", "REST API", "LLM (Groq)", "Full Stack"],
@@ -23,7 +24,8 @@ const projects = [
   },
   {
     imgSrc: warehouseRobotImg,
-    imgAlt: "Warehouse Robot RL Lab with a robot, shelves and training controls",
+    imgAlt:
+      "Warehouse Robot RL Lab with a robot, shelves and training controls",
     title: "Warehouse Robot RL Lab",
     desc: "An interactive reinforcement-learning lab that runs entirely in the browser. Q-learning, SARSA, Expected SARSA, and Double Q-learning agents learn to pick up and deliver items in a warehouse grid world while you watch. Includes a map editor, an exact optimal-path planner as a benchmark, and a multi-seed comparison with mean ± std learning curves.",
     tags: ["TypeScript", "Reinforcement Learning", "Q-learning", "SARSA"],
@@ -32,7 +34,8 @@ const projects = [
   },
   {
     imgSrc: wildfireImg,
-    imgAlt: "Wildfire simulation with the burning fire front and the firefighting helicopter",
+    imgAlt:
+      "Wildfire simulation with the burning fire front and the firefighting helicopter",
     title: "Wildfire Suppression with Deep RL",
     desc: "A deep reinforcement learning agent that flies a firefighting helicopter over a spreading wildfire, learning where to fly and when to drop water. It runs in FirecastRL, an open-source simulator where fire spreads based on real terrain, vegetation, and wind. With the simulator's built-in reward the agent almost never got positive feedback and learned to do nothing, so I designed a new reward that guides the helicopter toward the fire, rewards drops that put fire out, and penalizes wasted drops and fire growth. I also shrank the large fire map into a compact input the network could learn from. Trained with PPO and scored on the original reward, my agent reduced the burned area by about 80% (263 cells, versus 1,234 with the built-in reward and 1,330 with random actions).",
     tags: ["Python", "PPO", "Stable-Baselines3", "Gymnasium", "Reward Shaping"],
@@ -40,11 +43,13 @@ const projects = [
   },
   {
     imgSrc: driverAssistanceImg,
-    imgAlt: "Driver monitoring dashboard with a focus score and facial landmark tracking",
+    imgAlt:
+      "Driver monitoring dashboard with a focus score and facial landmark tracking",
     title: "Driver Assistance System",
     desc: "It monitors real-time driver behavior to prevent accidents. Using a custom-trained Convolutional Neural Network (CNN) alongside MediaPipe's 3D facial geometry mapping, it processes live webcam feeds to detect drowsiness, distraction, and yawning. It features dynamic 'Driver Focus Score' analytics and an integrated audio alarm system.",
     tags: ["Python", "TensorFlow", "CNN", "OpenCV", "MediaPipe"],
-    githubLink: "https://github.com/ShambhaviGoyal/Driver-Assistance-System.git",
+    githubLink:
+      "https://github.com/ShambhaviGoyal/Driver-Assistance-System.git",
   },
   {
     imgSrc: settleUpImg,
@@ -82,7 +87,8 @@ const projects = [
   },
   {
     imgSrc: syllabusCalendarImg,
-    imgAlt: "Syllabus Calendar upload page for turning a syllabus PDF into a calendar",
+    imgAlt:
+      "Syllabus Calendar upload page for turning a syllabus PDF into a calendar",
     title: "Syllabus → Calendar",
     desc: "A full-stack web app that populates school syllabi into students' personal calendars using AI. Features intelligent PDF parsing, automated assignment extraction, and Google Calendar integration with OAuth 2.0. Users can upload PDFs, view events, export to ICS, and sync to Google Calendar.",
     tags: [
@@ -120,34 +126,54 @@ const projects = [
     imgAlt: "Pintos operating system logo",
     title: "Pintos Operating System",
     desc: "Implemented the threading component of the OS kernel, including synchronization primitives, thread scheduling, and the Multilevel Feedback Queue Scheduler. Built the system-call interface with argument validation, safe user-memory access, and kernel/user mode transitions.",
-    tags: ["C", "Pintos", "Kernel", "Scheduling", "System calls", "Synchronization"],
+    tags: [
+      "C",
+      "Pintos",
+      "Kernel",
+      "Scheduling",
+      "System calls",
+      "Synchronization",
+    ],
     githubLink: "https://github.com/ShambhaviGoyal/Pintos",
   },
 ];
 
 const Projects = () => {
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="section pt-8 lg:pt-12">
       <div className="container-wide">
         <header className="section-header">
-          <p className="eyebrow reveal-up mb-2">Projects</p>
           <h2 className="heading reveal-up">Things I&apos;ve built.</h2>
+          <p className="reveal-up mt-4 max-w-[38rem] text-lg leading-relaxed text-theme-muted dark:text-themeDark-muted">
+            Full-stack products, machine learning, reinforcement learning, and
+            systems work. Open any project for the source code or a live demo.
+          </p>
         </header>
 
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-4">
-          {projects.map(({ imgSrc, imgAlt, title, desc, tags, githubLink, projectLink }) => (
-            <div key={title} className="reveal-up">
-              <ProjectCard
-                imgSrc={imgSrc}
-                imgAlt={imgAlt}
-                title={title}
-                desc={desc}
-                tags={tags}
-                githubLink={githubLink}
-                projectLink={projectLink}
-              />
-            </div>
-          ))}
+        <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-12 lg:gap-y-20">
+          {projects.map(
+            ({
+              imgSrc,
+              imgAlt,
+              title,
+              desc,
+              tags,
+              githubLink,
+              projectLink,
+            }) => (
+              <div key={title} className="reveal-up">
+                <ProjectCard
+                  imgSrc={imgSrc}
+                  imgAlt={imgAlt}
+                  title={title}
+                  desc={desc}
+                  tags={tags}
+                  githubLink={githubLink}
+                  projectLink={projectLink}
+                />
+              </div>
+            ),
+          )}
         </div>
       </div>
     </section>
