@@ -7,8 +7,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Geist", "system-ui", "sans-serif"],
-        display: ["Geist", "system-ui", "sans-serif"],
+        sans: ['Geist', "system-ui", "sans-serif"],
+        display: ['Geist', "system-ui", "sans-serif"],
         mono: ['"Geist Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       letterSpacing: {
@@ -16,29 +16,43 @@ export default {
         tight: "-0.02em",
       },
       colors: {
-        // Cool neutral greys + a single burnt-orange accent.
+        // Neutral greys + one cobalt accent, used sparingly.
         theme: {
-          bg: "#f6f7f8",
+          bg: "#fafafa",
           surface: "#ffffff",
-          text: "#16171b",
-          muted: "#5a5d66",
-          border: "#e3e5e8",
-          accent: "#c2410c", // burnt orange (orange-700)
-          accentHover: "#9a3412", // orange-800
+          container: "#f1f2f4",
+          containerHigh: "#e8e9ec",
+          text: "#18191c",
+          muted: "#55585f",
+          border: "#e3e4e8",
+          accent: "#3451d1",
+          accentHover: "#2a41a8",
+          onAccent: "#ffffff",
+          accentSoft: "#e8e9ec",
+          onAccentSoft: "#18191c",
         },
         themeDark: {
-          bg: "#0d0e11",
-          surface: "#16171b",
-          text: "#f2f3f5",
-          muted: "#a3a6ae",
-          border: "#272a30",
-          accent: "#fb923c", // orange-400
-          accentHover: "#fdba74", // orange-300
+          bg: "#0e0f11",
+          surface: "#16171a",
+          container: "#1b1d21",
+          containerHigh: "#24262b",
+          text: "#ecedef",
+          muted: "#a6a9b0",
+          border: "#2c2e33",
+          accent: "#8ea2ff",
+          accentHover: "#b4c1ff",
+          onAccent: "#0b1030",
+          accentSoft: "#26282e",
+          onAccentSoft: "#ecedef",
         },
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(22, 23, 27, 0.04), 0 4px 16px -8px rgba(22, 23, 27, 0.12)",
-        lift: "0 16px 40px -18px rgba(22, 23, 27, 0.28)",
+        soft: "0 1px 2px rgba(24, 25, 28, 0.06), 0 2px 8px -2px rgba(24, 25, 28, 0.08)",
+        lift: "0 12px 32px -12px rgba(52, 81, 209, 0.3)",
+      },
+      transitionTimingFunction: {
+        // Material 3 "emphasized" curve: quick start, long gentle settle.
+        emphasized: "cubic-bezier(0.2, 0, 0, 1)",
       },
       keyframes: {
         "fade-in": {
