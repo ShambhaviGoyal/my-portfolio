@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useLenis } from "lenis/react";
 import BrandMark from "./BrandMark";
 import ThemeToggle from "./ThemeToggle";
 import { NAV_SECTIONS } from "../constants/nav";
@@ -14,12 +15,8 @@ const Topbar = () => {
   const scrollActiveId = useActiveSection(ids, 120);
   const activeId = clickedId || scrollActiveId;
 
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 16);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // Lenis drives scrolling; React skips the re-render when the value is unchanged.
+  useLenis((lenis) => setIsScrolled(lenis.scroll > 16));
 
   const onNavClick = (e, item) => {
     e.preventDefault();
@@ -41,7 +38,7 @@ const Topbar = () => {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="container-wide flex h-[4.5rem] items-center justify-between">
+        <div className="container-wide flex h-16 items-center justify-between">
           <a
             href="#home"
             className="flex items-center gap-2.5 transition-opacity hover:opacity-80"
@@ -97,8 +94,8 @@ const Topbar = () => {
                 }`}
               >
                 {item.label}
-                <span className="font-mono text-xs text-theme-muted dark:text-themeDark-muted">
-                  0{NAV_SECTIONS.indexOf(item) + 1}
+                <span className="material-symbols-rounded text-xl text-theme-muted dark:text-themeDark-muted">
+                  arrow_forward
                 </span>
               </a>
             ))}
