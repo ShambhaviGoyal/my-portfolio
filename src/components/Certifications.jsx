@@ -1,3 +1,5 @@
+import PropTypes from "prop-types";
+
 const certifications = [
   {
     title: "Intro to Cybersecurity",
@@ -22,58 +24,62 @@ const certifications = [
   },
 ];
 
-function CertificateCard({ cert }) {
+function CertificateRow({ cert }) {
   return (
-    <a
-      href={cert.pdf}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="card card-hover group flex flex-col overflow-hidden"
-    >
-      <div className="relative aspect-[2/1] overflow-hidden border-b border-theme-border bg-theme-bg dark:border-themeDark-border dark:bg-themeDark-bg">
-        <img
-          src={cert.thumbnail}
-          alt=""
-          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-        />
-      </div>
-
-      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-[15px] font-semibold leading-snug tracking-tight text-theme-text dark:text-themeDark-text sm:text-base">
+    <li className="reveal-up">
+      <a
+        href={cert.pdf}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex items-center gap-4 rounded-2xl p-3 transition-colors hover:bg-theme-surface dark:hover:bg-themeDark-surface sm:gap-6 sm:p-4"
+      >
+        <span className="block aspect-[2/1] w-28 shrink-0 overflow-hidden rounded-xl border border-theme-border bg-white dark:border-themeDark-border sm:w-40">
+          <img
+            src={cert.thumbnail}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
+          />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-[17px] font-semibold leading-snug tracking-tight text-theme-text dark:text-themeDark-text sm:text-lg">
             {cert.title}
-          </h3>
-          <span className="material-symbols-rounded shrink-0 text-[18px] text-theme-muted transition-colors group-hover:text-theme-accent dark:text-themeDark-muted dark:group-hover:text-themeDark-accent">
-            arrow_outward
           </span>
-        </div>
-
-        <p className="mt-1 text-sm text-theme-muted dark:text-themeDark-muted">
-          {cert.issuer}
-        </p>
-
-        <p className="mt-auto pt-2 font-mono text-[11px] uppercase tracking-wider text-theme-muted dark:text-themeDark-muted">
-          {cert.issued}
-        </p>
-      </div>
-    </a>
+          <span className="mt-1 block text-[15px] text-theme-muted dark:text-themeDark-muted">
+            {cert.issuer}, {cert.issued}
+          </span>
+        </span>
+        <span className="material-symbols-rounded shrink-0 text-[22px] text-theme-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-theme-accent dark:text-themeDark-muted dark:group-hover:text-themeDark-accent">
+          arrow_outward
+        </span>
+      </a>
+    </li>
   );
 }
 
+CertificateRow.propTypes = {
+  cert: PropTypes.shape({
+    title: PropTypes.string.isRequired,
+    issuer: PropTypes.string.isRequired,
+    issued: PropTypes.string.isRequired,
+    pdf: PropTypes.string.isRequired,
+    thumbnail: PropTypes.string.isRequired,
+  }).isRequired,
+};
+
 const Certifications = () => {
   return (
-    <section id="certifications" className="section section--tight-bottom">
+    <section id="certifications" className="section">
       <div className="container-wide">
         <header className="section-header">
-          <p className="eyebrow reveal-up mb-2">Certifications</p>
           <h2 className="heading reveal-up">Beyond coursework.</h2>
         </header>
 
-        <div className="grid gap-3 reveal-up sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="-mx-3 space-y-1 sm:-mx-4">
           {certifications.map((cert) => (
-            <CertificateCard key={cert.title} cert={cert} />
+            <CertificateRow key={cert.title} cert={cert} />
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
