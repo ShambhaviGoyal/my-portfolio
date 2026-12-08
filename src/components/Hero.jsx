@@ -2,6 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import profilePic from "../images/profile.webp";
+import { socialLinks } from "../constants/socials";
 import { scrollToSection } from "../utils/smoothNav";
 
 const Hero = () => {
@@ -16,45 +17,26 @@ const Hero = () => {
     () => {
       const q = gsap.utils.selector(rootRef);
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-        // Name lines rise out of a mask, then the pitch and portrait follow.
+        // The portrait scales up from slightly small, then the name and text settle in.
         gsap
-          .timeline({ defaults: { ease: "power4.out" } })
+          .timeline({ defaults: { ease: "expo.out" } })
+          .fromTo(
+            q(".hero-panel"),
+            { opacity: 0, scale: 0.94, y: 24 },
+            { opacity: 1, scale: 1, y: 0, duration: 1.1, stagger: 0.1 },
+          )
           .fromTo(
             q(".hero-name"),
             { yPercent: 105 },
-            { yPercent: 0, duration: 1.1, stagger: 0.12 },
+            { yPercent: 0, duration: 1, stagger: 0.08 },
+            "-=0.8",
           )
           .fromTo(
             q(".hero-line"),
-            { opacity: 0, y: 24 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.9,
-              stagger: 0.08,
-              ease: "power3.out",
-            },
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.8, stagger: 0.06 },
             "-=0.7",
-          )
-          .fromTo(
-            q(".hero-visual"),
-            { opacity: 0, y: 40 },
-            { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" },
-            "-=1",
           );
-
-        // The portrait drifts slower than the page, giving the hero depth.
-        gsap.to(q(".hero-parallax"), {
-          yPercent: -12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: rootRef.current,
-            scroller: document.documentElement,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
       });
     },
     { scope: rootRef },
@@ -64,22 +46,40 @@ const Hero = () => {
     <section
       id="home"
       ref={rootRef}
-      className="relative flex min-h-[100dvh] items-center pb-16 pt-28 sm:pt-32 lg:pb-20"
+      className="relative flex min-h-[100dvh] items-center pb-12 pt-24 lg:pt-28"
     >
-      <div className="container-wide grid w-full grid-cols-1 items-center gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
+      <div className="container-wide grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
         <div>
-          <p className="hero-line eyebrow mb-6">Software Engineer</p>
+          <p className="hero-line flex items-center gap-3 text-sm font-medium text-theme-muted dark:text-themeDark-muted">
+            <span
+              className="h-px w-8 bg-theme-accent dark:bg-themeDark-accent"
+              aria-hidden
+            />
+            Software Engineer, Buffalo, NY
+          </p>
 
-          <h1 className="font-display text-[clamp(2.75rem,7vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-theme-text dark:text-themeDark-text">
+          <h1 className="mt-6 font-display text-[clamp(3rem,7vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-theme-text dark:text-themeDark-text">
             <span className="block overflow-hidden pb-[0.08em]">
               <span className="hero-name block">Shambhavi</span>
             </span>
             <span className="block overflow-hidden pb-[0.08em]">
-              <span className="hero-name block">
-                Goyal
-              </span>
+              <span className="hero-name block">Goyal</span>
             </span>
           </h1>
+
+          <div className="hero-line mt-7 max-w-[34rem] space-y-4 text-base leading-relaxed text-theme-muted dark:text-themeDark-muted sm:text-[17px]">
+            <p>
+              I enjoy exploring new technologies, and am always looking for
+              opportunities to challenge myself and grow. I believe the best
+              learning happens when we step outside our comfort zones, embrace
+              challenges, and stay open to new perspectives.
+            </p>
+            <p>
+              Through this portfolio, I hope to share my journey, showcase my
+              work, and connect with people who are equally passionate about
+              technology and innovation.
+            </p>
+          </div>
 
           <div className="hero-line mt-9 flex flex-wrap items-center gap-3">
             <a
@@ -94,27 +94,40 @@ const Hero = () => {
             </a>
             <a
               href="#contact"
-              className="btn btn-ghost bg-theme-surface/60 backdrop-blur dark:bg-themeDark-surface/60"
+              className="btn btn-tonal"
               onClick={(e) => onSectionClick(e, "#contact")}
             >
-              Get in touch
+              Say hello
             </a>
+            <span className="ml-1 flex items-center gap-1">
+              {socialLinks
+                .filter(({ label }) => label !== "Instagram")
+                .map(({ href, icon, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="icon-btn [&>svg]:h-5 [&>svg]:w-5"
+                  >
+                    {icon}
+                  </a>
+                ))}
+            </span>
           </div>
         </div>
 
-        <div className="hero-visual mx-auto w-full max-w-[320px] lg:mx-0 lg:max-w-none">
-          <div className="hero-parallax relative">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-theme-surface dark:bg-themeDark-surface">
-              <img
-                src={profilePic}
-                alt="Portrait of Shambhavi Goyal"
-                width={640}
-                height={800}
-                className="absolute inset-0 h-full w-full object-cover"
-                fetchPriority="high"
-              />
-            </div>
-          </div>
+        <div className="hero-panel mx-auto w-full max-w-[340px] lg:max-w-none">
+          <img
+            src={profilePic}
+            alt="Portrait of Shambhavi Goyal"
+            width={640}
+            height={800}
+            className="aspect-[4/5] w-full rounded-[1.75rem] object-cover"
+            fetchPriority="high"
+          />
         </div>
       </div>
     </section>
