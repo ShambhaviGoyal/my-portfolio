@@ -34,6 +34,7 @@ const projects = [
     desc: "An AI-assisted workbench for performance experiments, built at a hackathon. Describe the work you want to measure and the input sizes to sweep, and Gemini generates benchmark code in Go, Python, or assembly that you can inspect before running. Each case runs on real connected machines through a Go proxy and execution servers, with setup kept outside the timed section. Live charts compare implementations, languages, and input sizes side by side, and hardware counters like page faults and branch misses show why one version is faster.",
     tags: ["React", "TypeScript", "Go", "Python", "Gemini API", "Vercel"],
     githubLink: "https://github.com/KDT2006/bench",
+    projectLink: "https://devpost.com/software/benchscope",
   },
   {
     imgSrc: warehouseRobotImg,
