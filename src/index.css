@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 html {
-  font-size: 15px;
+  font-size: 16px;
   scroll-behavior: auto;
   scroll-padding-top: 5.5rem;
   -webkit-font-smoothing: antialiased;
@@ -11,7 +11,7 @@ html {
 
 body {
   @apply bg-theme-bg text-theme-text transition-colors duration-300 dark:bg-themeDark-bg dark:text-themeDark-text;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Geist", system-ui, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
 }
@@ -20,25 +20,19 @@ body {
   @apply bg-theme-accent/20 text-theme-accent dark:bg-themeDark-accent/20 dark:text-themeDark-accent;
 }
 
-/* ---------- Layout ---------- */
+/* ---------- Layout ----------
+   Radius system: panels and media 16px (rounded-2xl), small blocks 12px
+   (rounded-xl), buttons and tags fully rounded. */
 .container-wide {
-  @apply mx-auto w-full max-w-[1080px] px-6 sm:px-8;
+  @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8;
 }
 
 .section {
-  @apply relative py-10 lg:py-14;
-}
-
-.section--tight-top {
-  @apply pt-6 lg:pt-8;
-}
-
-.section--tight-bottom {
-  @apply pb-6 lg:pb-8;
+  @apply relative py-16 lg:py-24;
 }
 
 .section-header {
-  @apply mb-5;
+  @apply mb-10 lg:mb-14;
 }
 
 /* ---------- Typography ---------- */
@@ -47,7 +41,15 @@ body {
 }
 
 .heading {
-  @apply font-display text-3xl font-semibold tracking-tight text-theme-text dark:text-themeDark-text sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1];
+  @apply font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-theme-text dark:text-themeDark-text sm:text-[2.5rem] lg:text-[3.25rem];
+}
+
+.muted {
+  @apply text-theme-muted dark:text-themeDark-muted;
+}
+
+.ink {
+  @apply text-theme-text dark:text-themeDark-text;
 }
 
 /* ---------- Buttons ---------- */
@@ -56,7 +58,7 @@ body {
 }
 
 .btn-primary {
-  @apply bg-theme-text text-theme-bg hover:opacity-90 active:scale-[0.98] dark:bg-themeDark-text dark:text-themeDark-bg;
+  @apply bg-theme-text text-theme-bg hover:-translate-y-px hover:shadow-lift active:translate-y-0 active:scale-[0.98] dark:bg-themeDark-text dark:text-themeDark-bg;
 }
 
 .btn-ghost {
@@ -92,7 +94,12 @@ body {
 
 /* ---------- Tag / chip ---------- */
 .chip {
-  @apply inline-flex items-center rounded-full border border-theme-border bg-theme-bg px-2.5 py-1 font-mono text-[11px] font-medium tracking-wide text-theme-muted dark:border-themeDark-border dark:bg-themeDark-bg dark:text-themeDark-muted;
+  @apply inline-flex items-center rounded-full border border-theme-border bg-theme-surface px-2.5 py-1 font-mono text-[11px] text-theme-muted dark:border-themeDark-border dark:bg-themeDark-surface dark:text-themeDark-muted;
+}
+
+/* ---------- Focus ---------- */
+:where(a, button):focus-visible {
+  @apply rounded-md outline-none ring-2 ring-theme-accent ring-offset-2 ring-offset-theme-bg dark:ring-themeDark-accent dark:ring-offset-themeDark-bg;
 }
 
 /* ---------- Scroll reveal (driven by GSAP) ---------- */
@@ -110,4 +117,59 @@ body {
 .material-symbols-rounded {
   @apply inline-block h-[1em] w-[1em] overflow-hidden align-[-0.125em];
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* ---------- Atmosphere ----------
+   Fixed, pointer-events-none layers only (cheap to composite). */
+.aurora {
+  @apply pointer-events-none absolute rounded-full blur-[110px];
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.12);
+  }
+}
+
+.grain {
+  @apply pointer-events-none fixed inset-0 z-[70] opacity-[0.045] mix-blend-multiply dark:opacity-[0.07] dark:mix-blend-screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Spotlight ----------
+   A soft light that follows the pointer (position set by useSpotlight). */
+.spotlight {
+  @apply relative isolate;
+}
+
+.spotlight::before {
+  content: "";
+  @apply pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0 transition-opacity duration-500;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(194 65 12 / 0.12),
+    transparent 65%
+  );
+}
+
+.dark .spotlight::before {
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(251 146 60 / 0.14),
+    transparent 65%
+  );
+}
+
+.spotlight:hover::before {
+  @apply opacity-100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+  }
 }
