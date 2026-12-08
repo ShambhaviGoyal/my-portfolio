@@ -12,6 +12,7 @@ import alicesGameOfLifeImg from "../images/projects/alices-game-of-life.webp";
 import taskManagerImg from "../images/projects/task-manager.webp";
 import pintosImg from "../images/projects/pintos.webp";
 import benchImg from "../images/projects/bench.webp";
+import glucoAgentImg from "../images/projects/glucoagent.webp";
 
 const projects = [
   {
@@ -24,6 +25,24 @@ const projects = [
     tags: ["React", "PHP", "MySQL", "REST API", "LLM (Groq)", "Full Stack"],
     githubLink: "https://github.com/ShambhaviGoyal/flow-degree-planner",
     projectLink: "https://flow-degree-planner.onrender.com/",
+  },
+  {
+    imgSrc: glucoAgentImg,
+    imgAlt:
+      "GlucoAgent reinforcement learning loop: patient with glucose monitor and insulin pump, observation, A2C policy, dose action, and reward",
+    title: "GlucoAgent: RL Insulin Dosing for Children",
+    category: "ai",
+    desc: "Reinforcement learning for automated insulin dosing in children with type 1 diabetes. A simulator built from scratch models the body with the UVA/Padova physiological model, a noisy continuous glucose monitor, an insulin pump, and realistic meals where snacks go unannounced and carb counts are often wrong. A2C, DQN, and Double DQN agents choose a dose every 10 minutes. Across 10 virtual children, A2C beat the industry-standard basal-bolus algorithm, keeping glucose in range 83% of the time versus 66%, and cut time spent dangerously low from 26% to 2%.",
+    tags: [
+      "Python",
+      "PyTorch",
+      "Gymnasium",
+      "Reinforcement Learning",
+      "A2C",
+      "DQN",
+    ],
+    githubLink: "https://github.com/ShambhaviGoyal/glucoagent",
+    posterLink: "/posters/glucoagent-research-poster.pdf",
   },
   {
     imgSrc: benchImg,

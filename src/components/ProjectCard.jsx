@@ -13,6 +13,7 @@ const ProjectCard = ({
   tags,
   githubLink,
   projectLink,
+  posterLink,
 }) => {
   const descRef = useRef(null);
   const [expanded, setExpanded] = useState(false);
@@ -86,6 +87,20 @@ const ProjectCard = ({
                 </span>
               </a>
             )}
+            {posterLink && (
+              <a
+                href={posterLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title} research poster`}
+                title="Research poster"
+                className="icon-btn"
+              >
+                <span className="material-symbols-rounded text-[20px]">
+                  article
+                </span>
+              </a>
+            )}
             {projectLink && (
               <a
                 href={projectLink}
@@ -145,6 +160,7 @@ ProjectCard.propTypes = {
   tags: PropTypes.array.isRequired,
   githubLink: PropTypes.string,
   projectLink: PropTypes.string,
+  posterLink: PropTypes.string,
 };
 
 export default ProjectCard;
