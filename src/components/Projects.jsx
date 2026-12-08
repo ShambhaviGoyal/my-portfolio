@@ -11,6 +11,7 @@ import syllabusCalendarImg from "../images/projects/syllabus-calendar.webp";
 import alicesGameOfLifeImg from "../images/projects/alices-game-of-life.webp";
 import taskManagerImg from "../images/projects/task-manager.webp";
 import pintosImg from "../images/projects/pintos.webp";
+import benchImg from "../images/projects/bench.webp";
 
 const projects = [
   {
@@ -23,6 +24,16 @@ const projects = [
     tags: ["React", "PHP", "MySQL", "REST API", "LLM (Groq)", "Full Stack"],
     githubLink: "https://github.com/ShambhaviGoyal/flow-degree-planner",
     projectLink: "https://flow-degree-planner.onrender.com/",
+  },
+  {
+    imgSrc: benchImg,
+    imgAlt:
+      "Bench.it overview: describe the work, inspect the generated code, and measure on real hardware",
+    title: "Bench.it",
+    category: "systems",
+    desc: "An AI-assisted workbench for performance experiments, built at a hackathon. Describe the work you want to measure and the input sizes to sweep, and Gemini generates benchmark code in Go, Python, or assembly that you can inspect before running. Each case runs on real connected machines through a Go proxy and execution servers, with setup kept outside the timed section. Live charts compare implementations, languages, and input sizes side by side, and hardware counters like page faults and branch misses show why one version is faster.",
+    tags: ["React", "TypeScript", "Go", "Python", "Gemini API", "Vercel"],
+    githubLink: "https://github.com/KDT2006/bench",
   },
   {
     imgSrc: warehouseRobotImg,
