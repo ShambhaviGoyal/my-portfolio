@@ -41,7 +41,7 @@ const projects = [
       "A2C",
       "DQN",
     ],
-    githubLink: "https://github.com/ShambhaviGoyal/glucoagent",
+    githubLink: "https://github.com/HP-002/rl-glucoagent",
     posterLink: "/posters/glucoagent-research-poster.pdf",
   },
   {
